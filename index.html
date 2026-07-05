@@ -250,6 +250,66 @@
   .cal-mbtn:hover{border-color:var(--home);color:var(--home)}
   .cal-mbtn.on{background:var(--home);border-color:transparent;color:#fff;font-weight:600}
 
+  /* custom dropdown (rounded, glassy, animated) */
+  .csel{position:relative;display:inline-block}
+  .dropdown-raise{position:relative;z-index:60}
+  .csel-slot{display:inline-flex}
+  .csel-trigger{display:inline-flex;align-items:center;gap:8px;justify-content:space-between;
+    font-family:var(--sans);font-size:14px;color:var(--ink);background:rgba(255,255,255,.7);
+    border:1px solid var(--line);border-radius:11px;padding:9px 12px;cursor:pointer;transition:.18s}
+  .csel-trigger:hover{border-color:var(--mod)}
+  .csel-trigger:active{transform:scale(.98)}
+  .csel-caret{font-size:10px;color:var(--faint);transition:transform .2s}
+  .csel.open .csel-caret{transform:rotate(180deg)}
+  .csel-val{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .csel-trigger.pill-trigger{background:var(--mod-soft);color:var(--mod);border-color:transparent;border-radius:20px;padding:5px 12px;font-weight:600;font-size:12.5px}
+  .csel-trigger.pill-trigger .csel-caret{color:var(--mod);opacity:.55}
+  .csel-trigger.pri-trigger{background:none;border-color:transparent;color:var(--soft);padding:4px 6px;font-size:12.5px;gap:4px}
+  .csel-trigger.pri-trigger.pri-hi{color:var(--danger);font-weight:700}
+  .csel-pop{position:absolute;top:calc(100% + 6px);left:0;z-index:40;min-width:100%;
+    background:rgba(255,255,255,.92);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);
+    border:1px solid var(--gborder);border-radius:13px;box-shadow:0 14px 34px rgba(40,52,96,.22);
+    padding:6px;max-height:264px;overflow-y:auto;
+    opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top;transition:opacity .16s,transform .16s}
+  .csel-pop.show{opacity:1;transform:none}
+  .csel-opt{padding:9px 13px;border-radius:9px;font-size:14px;color:var(--soft);cursor:pointer;white-space:nowrap;transition:.12s}
+  .csel-opt:hover{background:var(--mod-soft);color:var(--mod)}
+  .csel-opt.on{background:var(--mod);color:#fff;font-weight:600}
+  .cal-picker{animation:rise .2s cubic-bezier(.2,.7,.2,1) both}
+  .pill:active{transform:scale(.96)}
+
+  /* modal fields / backup / toast */
+  .modal-title{font-size:16px;font-weight:700;color:var(--ink);margin-bottom:4px}
+  .modal-field{margin-bottom:11px}
+  .modal-field>label{display:block;font-size:12px;color:var(--soft);margin-bottom:5px}
+  .modal-field input{width:100%}
+  .bk-sec-t{font-size:12.5px;font-weight:700;color:var(--soft);margin-bottom:8px}
+  .bk-row{display:flex;gap:8px;flex-wrap:wrap}
+  .bk-ta{width:100%;height:82px;resize:vertical;font-family:var(--mono);font-size:12px;color:var(--ink);
+    border:1px solid var(--line);border-radius:11px;padding:9px 11px;background:rgba(255,255,255,.7);margin-bottom:8px}
+  .toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);z-index:200;
+    background:rgba(30,36,60,.92);color:#fff;font-size:13.5px;padding:10px 18px;border-radius:12px;
+    box-shadow:0 10px 30px rgba(30,36,60,.3);opacity:0;transition:.25s;pointer-events:none;max-width:80vw;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* dashboard quick-add */
+  .qa-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .qa-amt{width:110px}
+  .qa-tag{font-size:12px;font-weight:700;padding:4px 11px;border-radius:20px;white-space:nowrap}
+
+  /* weekly review */
+  .rv-today{font-size:14px;color:var(--soft);background:var(--home-soft);border-radius:12px;padding:10px 14px;margin:2px 0 12px}
+  .rv-today.done{color:#1f8a5b;background:rgba(14,165,131,.12)}
+  .rv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .rv-cell{text-align:center;background:rgba(255,255,255,.4);border:1px solid var(--line);border-radius:12px;padding:12px 6px}
+  .rv-n{font-family:var(--mono);font-size:20px;font-weight:700}
+  .rv-l{font-size:11.5px;color:var(--soft);margin-top:3px}
+  .rv-good{font-size:13px;color:#1f8a5b;margin-top:8px}
+
+  /* editable expense row */
+  .exp-click{cursor:pointer}
+  .exp-click:hover{border-color:var(--money);background:rgba(255,255,255,.7)}
+
   @media (max-width:560px){
     .wrap{padding:18px 12px 72px}
     .top{align-items:flex-start}
@@ -271,6 +331,13 @@
     .statgrid{gap:8px} .stat{padding:11px 10px} .stat .n{font-size:19px}
     .stages{grid-template-columns:1fr 1fr}
     .exp-note{min-width:0}
+    .blob{filter:blur(42px);opacity:.3;animation:none}
+    .glass{backdrop-filter:blur(11px) saturate(140%);-webkit-backdrop-filter:blur(11px) saturate(140%)}
+    .csel-opt{padding:12px 14px;font-size:15px}
+    .csel-trigger{padding:10px 13px}
+    .rv-grid{grid-template-columns:1fr 1fr}
+    .qa-amt{width:100px}
+    .qa-row .grow{min-width:130px}
   }
   @media (prefers-reduced-motion:reduce){.blob{animation:none}.rise{animation:none}*{transition:none!important;animation:none!important}}
 </style>
@@ -282,8 +349,7 @@
   <div class="top rise">
     <div><h1 class="title">生活进度面板</h1><div class="date" id="today"></div></div>
     <div class="backup">
-      <button class="btn" onclick="exportData()">导出备份</button>
-      <button class="btn" onclick="document.getElementById('importFile').click()">导入备份</button>
+      <button class="btn" onclick="openBackupModal()">备份 / 恢复</button>
       <input type="file" id="importFile" accept="application/json" style="display:none" onchange="importData(this)">
     </div>
   </div>
@@ -305,9 +371,9 @@
   <section class="view rise" id="memo" style="animation-delay:.15s">
     <div class="addrow glass">
       <input class="grow" id="newTitle" placeholder="加一条待办，比如「周三前交材料学作业」" onkeydown="if(event.key==='Enter')addTask()">
-      <select id="newCat"><option>课业</option><option>项目</option><option>生活</option></select>
+      <div id="newCatHost" class="csel-slot"></div>
       <input type="date" id="newDate" title="截止日期（可留空）">
-      <select id="newPri"><option value="中">中优先级</option><option value="高">高优先级</option><option value="低">低优先级</option></select>
+      <div id="newPriHost" class="csel-slot"></div>
       <button class="btn primary" onclick="addTask()">添加</button>
     </div>
     <div id="taskList"></div>
@@ -1184,6 +1250,7 @@ let state={
   expenses:[], focus:[], lastBackup:null, lastOpened:null
 };
 let mDraft={cat:"餐饮"};
+let newDraft={cat:"课业",pri:"中"};
 let calY,calM,bootCatchup=null,calPickerOpen=false;
 
 function el(tag,props,...kids){const n=document.createElement(tag);
@@ -1215,20 +1282,53 @@ function fix(){
   if(!Array.isArray(state.focus))state.focus=[];
   if(state.lastBackup===undefined)state.lastBackup=null;
   if(state.lastOpened===undefined)state.lastOpened=null;
+  if(state.moneyLastCat===undefined)state.moneyLastCat="餐饮";
+  mDraft.cat=state.moneyLastCat;
 }
 function load(){try{const s=localStorage.getItem(KEY);if(s){const p=JSON.parse(s);if(p&&p.tasks&&p.papers)state=p;}}catch(e){}fix();}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
-function confirmAsk(message,onYes){
+function confirmAsk(message,onYes,yesText){
   const ov=el("div",{class:"modal-ov"});const card=el("div",{class:"modal-card"});
   card.append(el("div",{class:"modal-msg",text:message}));
   const btns=el("div",{class:"modal-btns"});
   function close(){ov.remove();document.removeEventListener("keydown",onKey);}
   function onKey(e){if(e.key==="Escape")close();else if(e.key==="Enter"){close();onYes();}}
   btns.append(el("button",{class:"btn",text:"取消",onclick:close}),
-    el("button",{class:"btn danger-btn",text:"删除",onclick:()=>{close();onYes();}}));
+    el("button",{class:"btn danger-btn",text:yesText||"删除",onclick:()=>{close();onYes();}}));
   card.append(btns);ov.append(card);
   ov.addEventListener("click",e=>{if(e.target===ov)close();});
   document.addEventListener("keydown",onKey);document.body.append(ov);
+}
+let openDropdown=null;
+function closeDropdowns(){if(openDropdown){if(openDropdown._owner)openDropdown._owner.classList.remove("open");
+  if(openDropdown._raised)openDropdown._raised.classList.remove("dropdown-raise");
+  openDropdown.remove();openDropdown=null;document.removeEventListener("click",outsideClose,true);}}
+function outsideClose(e){if(openDropdown&&openDropdown._owner&&!openDropdown._owner.contains(e.target))closeDropdowns();}
+function customSelect(items,value,onPick,opts){
+  opts=opts||{};const wrap=el("div",{class:"csel"});
+  const norm=it=>(it&&it.value!==undefined)?it:{value:it,label:String(it)};
+  const cur=items.map(norm).find(it=>it.value===value);
+  const trigger=el("button",{type:"button",class:"csel-trigger"+(opts.triggerClass?(" "+opts.triggerClass):"")},
+    el("span",{class:"csel-val",text:cur?(cur.label||String(cur.value)):(opts.placeholder||"")}),
+    el("span",{class:"csel-caret",text:"▾"}));
+  trigger.addEventListener("click",e=>{e.stopPropagation();
+    if(openDropdown&&openDropdown._owner===wrap){closeDropdowns();return;}
+    closeDropdowns();
+    const pop=el("div",{class:"csel-pop"+(opts.popClass?(" "+opts.popClass):"")});
+    items.map(norm).forEach(it=>{const row=el("div",{class:"csel-opt"+(it.value===value?" on":""),text:it.label||String(it.value)});
+      row.addEventListener("click",ev=>{ev.stopPropagation();closeDropdowns();onPick(it.value);});pop.append(row);});
+    pop._owner=wrap;wrap.append(pop);wrap.classList.add("open");openDropdown=pop;
+    const host=wrap.closest(".card,.addrow,.task");if(host){host.classList.add("dropdown-raise");pop._raised=host;}
+    const sel=pop.querySelector(".csel-opt.on");if(sel){try{sel.scrollIntoView({block:"nearest"});}catch(e){}}
+    setTimeout(()=>document.addEventListener("click",outsideClose,true),0);
+    requestAnimationFrame(()=>pop.classList.add("show"));});
+  wrap.append(trigger);return wrap;
+}
+function mountSelect(host,items,get,set,opts){host.innerHTML="";
+  host.append(customSelect(items,get(),v=>{set(v);mountSelect(host,items,get,set,opts);},opts));}
+function initMemoControls(){
+  mountSelect(document.getElementById("newCatHost"),[{value:"课业"},{value:"项目"},{value:"生活"}],()=>newDraft.cat,v=>{newDraft.cat=v;});
+  mountSelect(document.getElementById("newPriHost"),[{value:"中",label:"中优先级"},{value:"高",label:"高优先级"},{value:"低",label:"低优先级"}],()=>newDraft.pri,v=>{newDraft.pri=v;});
 }
 
 /* ---------- status ---------- */
@@ -1254,11 +1354,10 @@ function calShift(delta){calM+=delta;if(calM<0){calM=11;calY--;}if(calM>11){calM
 function buildCalPicker(){
   const p=el("div",{class:"cal-picker"});
   const yrow=el("div",{class:"cal-yrow"});
-  yrow.append(el("button",{class:"cal-nav",text:"‹",onclick:()=>{calY--;renderCalendar();}}));
-  const ysel=el("select",{class:"cal-ysel"});
-  for(let y=1950;y<=2100;y++){const o=el("option",{value:y,text:y+"年"});if(y===calY)o.selected=true;ysel.append(o);}
-  ysel.addEventListener("change",()=>{calY=parseInt(ysel.value,10);renderCalendar();});
-  yrow.append(ysel,el("button",{class:"cal-nav",text:"›",onclick:()=>{calY++;renderCalendar();}}));
+  const yopts=[];for(let y=1950;y<=2100;y++)yopts.push({value:y,label:y+"年"});
+  yrow.append(el("button",{class:"cal-nav",text:"‹",onclick:()=>{calY--;renderCalendar();}}),
+    customSelect(yopts,calY,v=>{calY=v;renderCalendar();}),
+    el("button",{class:"cal-nav",text:"›",onclick:()=>{calY++;renderCalendar();}}));
   p.append(yrow);
   const mgrid=el("div",{class:"cal-mgrid"});
   for(let m=0;m<12;m++){const b=el("button",{class:"cal-mbtn"+(m===calM?" on":""),text:(m+1)+"月"});
@@ -1390,34 +1489,31 @@ function renderDashboard(){
   const box=document.getElementById("dashBody");box.innerHTML="";
   if(bootCatchup)box.append(el("div",{class:"banner soft"},el("span",{text:"已经 "+bootCatchup+" 天没打开了，没关系——花两分钟补一下今天就好。"})));
   const bn=backupNote();if(bn)box.append(el("div",{class:"banner"},el("span",{text:"数据只存在本地——"+bn+"，导出一下更保险。"}),
-    el("button",{class:"btn",text:"立即导出",onclick:exportData})));
+    el("button",{class:"btn",text:"去备份",onclick:openBackupModal})));
   const calCard=el("div",{class:"card glass"});
-  calCard.append(el("div",{class:"eyebrow",text:"日历 · 悬停某天看当天安排与 deadline"}));
+  calCard.append(el("div",{class:"eyebrow",text:"日历 · 点某天看当天安排与 deadline"}));
   calCard.append(el("div",{id:"calHost",class:"cal-host"}));box.append(calCard);renderCalendar();
-  box.append(buildFocusCard());box.append(buildTodayCard());box.append(buildMoneySnapshot());
+  box.append(buildQuickAdd());box.append(buildFocusCard());box.append(buildTodayCard());box.append(buildReviewCard());box.append(buildMoneySnapshot());
 }
 
 /* ---------- tasks ---------- */
 function addTask(){const ti=document.getElementById("newTitle");const title=ti.value.trim();if(!title)return;
-  state.tasks.push({id:uid(),title,category:document.getElementById("newCat").value,
-    deadline:document.getElementById("newDate").value,priority:document.getElementById("newPri").value,done:false});
+  state.tasks.push({id:uid(),title,category:newDraft.cat,
+    deadline:document.getElementById("newDate").value,priority:newDraft.pri,done:false});
   ti.value="";document.getElementById("newDate").value="";save();renderTasks();renderStatus();renderDashboard();ti.focus();}
 function taskRow(t){
   const d=daysUntil(t.deadline);
   const row=el("div",{class:"task glass"+(t.done?" done":"")+(!t.done&&d!==null&&d<0?" overdue":"")});
   const chk=el("input",{type:"checkbox",class:"check"});chk.checked=t.done;
-  chk.addEventListener("change",()=>{t.done=chk.checked;save();renderTasks();renderStatus();renderDashboard();});
+  chk.addEventListener("change",()=>{t.done=chk.checked;t.doneAt=chk.checked?ymd(new Date()):"";save();renderTasks();renderStatus();renderDashboard();});
   const title=el("input",{class:"t-title",value:t.title});title.addEventListener("change",()=>{t.title=title.value;save();renderDashboard();});
-  const cat=el("select",{class:"t-cat"});["课业","项目","生活"].forEach(c=>{const o=el("option",{text:c});if(c===t.category)o.selected=true;cat.append(o);});
-  cat.addEventListener("change",()=>{t.category=cat.value;save();renderTasks();});
+  const cat=customSelect([{value:"课业"},{value:"项目"},{value:"生活"}],t.category,v=>{t.category=v;save();renderTasks();},{triggerClass:"pill-trigger"});
   const date=el("input",{type:"date",class:"t-date"});date.value=t.deadline||"";
   date.addEventListener("change",()=>{t.deadline=date.value;save();renderTasks();renderStatus();renderDashboard();});
   let dtag=null;
   if(!t.done&&d!==null){if(d<0)dtag=el("span",{class:"tag danger",text:"逾期 "+(-d)+" 天"});
     else if(d===0)dtag=el("span",{class:"tag warn",text:"今天到期"});else if(d<=3)dtag=el("span",{class:"tag warn",text:d+" 天后"});}
-  const pri=el("select",{class:"t-pri"+(t.priority==="高"?" pri-hi":"")});
-  [["高","高·"],["中","中·"],["低","低·"]].forEach(([v,l])=>{const o=el("option",{value:v,text:l});if(v===t.priority)o.selected=true;pri.append(o);});
-  pri.addEventListener("change",()=>{t.priority=pri.value;save();renderTasks();});
+  const pri=customSelect([{value:"高",label:"高"},{value:"中",label:"中"},{value:"低",label:"低"}],t.priority,v=>{t.priority=v;save();renderTasks();},{triggerClass:"pri-trigger"+(t.priority==="高"?" pri-hi":"")});
   const del=el("button",{class:"del",title:"删除",text:"×"});
   del.addEventListener("click",()=>confirmAsk("删除待办「"+t.title+"」吗？",()=>{state.tasks=state.tasks.filter(x=>x.id!==t.id);save();renderTasks();renderStatus();renderDashboard();}));
   row.append(chk,title,cat,date,dtag||el("span",{}),pri,del);return row;}
@@ -1440,8 +1536,7 @@ function renderPapers(){
   state.papers.forEach(p=>{
     const card=el("div",{class:"card glass"});
     const title=el("input",{class:"p-title",value:p.title});title.addEventListener("change",()=>{p.title=title.value;save();renderDashboard();});
-    const status=el("select",{class:"t-date"});["待开始","进行中","暂缓","已投稿"].forEach(s=>{const o=el("option",{text:s});if(s===p.status)o.selected=true;status.append(o);});
-    status.addEventListener("change",()=>{p.status=status.value;save();renderPapers();renderStatus();renderDashboard();});
+    const status=customSelect(["待开始","进行中","暂缓","已投稿"],p.status,v=>{p.status=v;save();renderPapers();renderStatus();renderDashboard();});
     card.append(el("div",{class:"paper-head"},title,status));
     const dn=p.stages.filter(s=>s.done).length,pct=Math.round(dn/p.stages.length*100);
     const seg=el("div",{class:"seg"});p.stages.forEach(s=>seg.append(el("span",{class:s.done?"on":""})));card.append(seg);
@@ -1534,6 +1629,7 @@ function addExpense(){const amt=parseFloat(document.getElementById("mAmt").value
   if(!(amt>0)){document.getElementById("mAmt").focus();return;}
   const note=document.getElementById("mNote").value.trim();const date=document.getElementById("mDate").value||ymd(new Date());
   state.expenses.push({id:uid(),amount:Math.round(amt*100)/100,cat:mDraft.cat,note,date});
+  state.moneyLastCat=mDraft.cat;
   document.getElementById("mAmt").value="";document.getElementById("mNote").value="";
   save();renderMoney();renderDashboard();document.getElementById("mAmt").focus();}
 function renderMoney(){
@@ -1545,7 +1641,13 @@ function renderMoney(){
   const note=el("input",{id:"mNote",class:"grow",placeholder:"备注（可留空），比如「午饭」"});
   const date=el("input",{id:"mDate",type:"date"});date.value=ymd(new Date());
   row.append(amt,note,date,el("button",{class:"btn primary",text:"记上",onclick:addExpense}));add.append(row);
-  add.append(pillGroup("分类：",MCATS,mDraft.cat,v=>{mDraft.cat=v;renderMoney();}));body.append(add);
+  add.append(pillGroup("分类：",MCATS,mDraft.cat,v=>{mDraft.cat=v;renderMoney();}));
+  const quick=el("div",{class:"pillrow"});quick.append(el("div",{class:"pilllabel",text:"常用金额："}));
+  [10,15,20,30,50,100].forEach(a=>{const b=el("button",{class:"pill",text:"¥"+a});b.addEventListener("click",()=>{amt.value=a;amt.focus();});quick.append(b);});
+  add.append(quick);
+  const last=state.expenses.length?[...state.expenses].sort((a,b)=>(b.date||"").localeCompare(a.date||""))[0]:null;
+  if(last)add.append(el("button",{class:"btn",style:"margin-top:2px",text:"重复上一笔（"+last.cat+" ¥"+last.amount.toFixed(last.amount%1?2:0)+(last.note?(" "+last.note):"")+"）",onclick:()=>repeatLast(last)}));
+  body.append(add);
 
   const mk=curMonthKey();const me=state.expenses.filter(e=>inMonth(e.date,mk));
   const monthTotal=me.reduce((s,e)=>s+e.amount,0);
@@ -1572,19 +1674,126 @@ function renderMoney(){
   const list=el("div",{class:"card glass"});list.append(el("div",{class:"eyebrow",text:"最近记录"}));
   const sorted=[...state.expenses].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).slice(0,25);
   if(!sorted.length)list.append(el("div",{class:"empty",text:"还没有记录。"}));
-  sorted.forEach(e=>list.append(el("div",{class:"exp-row"},
+  const listHint=el("div",{class:"plabel",style:"margin-bottom:8px",text:"点某一条可编辑金额/分类/日期"});
+  if(sorted.length)list.append(listHint);
+  sorted.forEach(e=>{const r=el("div",{class:"exp-row exp-click"},
     el("span",{class:"exp-date",text:(e.date||"").slice(5)}),el("span",{class:"exp-cat",text:e.cat}),
     el("span",{class:"exp-note",text:e.note||""}),el("span",{class:"exp-amt",text:"¥"+e.amount.toFixed(e.amount%1?2:0)}),
-    el("button",{class:"del",text:"×",onclick:()=>confirmAsk("删除这笔「"+e.cat+" ¥"+e.amount.toFixed(e.amount%1?2:0)+(e.note?(" "+e.note):"")+"」吗？",()=>{state.expenses=state.expenses.filter(x=>x.id!==e.id);save();renderMoney();renderDashboard();})}))));
+    el("button",{class:"del",text:"×",onclick:ev=>{ev.stopPropagation();confirmAsk("删除这笔「"+e.cat+" ¥"+e.amount.toFixed(e.amount%1?2:0)+(e.note?(" "+e.note):"")+"」吗？",()=>{state.expenses=state.expenses.filter(x=>x.id!==e.id);save();renderMoney();renderDashboard();});}}));
+    r.addEventListener("click",()=>editExpense(e));list.append(r);});
   body.append(list);}
 
-/* ---------- backup ---------- */
+/* ---------- utils: toast / field ---------- */
+function toast(msg){const t=el("div",{class:"toast",text:msg});document.body.append(t);
+  requestAnimationFrame(()=>t.classList.add("show"));
+  setTimeout(()=>{t.classList.remove("show");setTimeout(()=>t.remove(),300);},1900);}
+function field(labelText,inputEl){return el("div",{class:"modal-field"},el("label",{text:labelText}),inputEl);}
+function withinWeek(ds){if(!ds)return false;const d=fromStr(ds);return d>=monday(today0())&&d<=today0();}
+function monthKeyOffset(off){const d=new Date();const x=new Date(d.getFullYear(),d.getMonth()-off,1);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0");}
+function monthRunCount(off){const mk=monthKeyOffset(off);let n=0;for(const date in state.exercise.logs){if(inMonth(date,mk)&&state.exercise.logs[date].type==="run")n++;}return n;}
+function monthCatTotal(cat,off){const mk=monthKeyOffset(off);return state.expenses.filter(e=>e.cat===cat&&inMonth(e.date,mk)).reduce((s,e)=>s+e.amount,0);}
+
+/* ---------- backup / restore ---------- */
 function exportData(){state.lastBackup=new Date().toISOString();save();
   const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);
-  const a=el("a",{href:url,download:"life-panel-backup-"+ymd(new Date())+".json"});document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);renderDashboard();}
+  const a=el("a",{href:url,download:"life-panel-backup-"+ymd(new Date())+".json"});document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);renderDashboard();toast("已导出备份文件");}
+function fallbackCopy(text,done){try{const ta=el("textarea",{});ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.append(ta);ta.focus();ta.select();document.execCommand("copy");ta.remove();done();}catch(e){alert("复制失败，请改用「导出为文件」。");}}
+function copyBackup(){state.lastBackup=new Date().toISOString();save();
+  const text=JSON.stringify(state,null,2);const done=()=>{toast("已复制备份到剪贴板");renderDashboard();};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text,done));
+  else fallbackCopy(text,done);}
+function applyImported(obj){if(!obj||!obj.tasks||!obj.papers){alert("内容不是有效的备份。");return false;}
+  state=obj;fix();save();renderAll();initMemoControls();return true;}
+function confirmRestore(obj){if(!obj||!obj.tasks||!obj.papers){alert("内容不是有效的备份。");return;}
+  confirmAsk("恢复会用这份备份覆盖当前所有数据，确定吗？",()=>{if(applyImported(obj))toast("已从备份恢复");},"覆盖恢复");}
 function importData(input){const f=input.files[0];if(!f)return;const r=new FileReader();
-  r.onload=()=>{try{const p=JSON.parse(r.result);if(!p.tasks||!p.papers)throw 0;state=p;fix();save();renderAll();alert("备份已导入。");}
-    catch(e){alert("导入失败：文件格式不对。");}input.value="";};r.readAsText(f);}
+  r.onload=()=>{let obj;try{obj=JSON.parse(r.result);}catch(e){alert("导入失败：文件格式不对。");input.value="";return;}input.value="";confirmRestore(obj);};r.readAsText(f);}
+function openBackupModal(){
+  const ov=el("div",{class:"modal-ov"});const card=el("div",{class:"modal-card"});
+  function close(){ov.remove();document.removeEventListener("keydown",onKey);}
+  function onKey(e){if(e.key==="Escape")close();}
+  card.append(el("div",{class:"modal-title",text:"备份 / 恢复"}));
+  const bn=state.lastBackup?("上次备份："+Math.floor((Date.now()-new Date(state.lastBackup))/86400000)+" 天前"):"还没备份过";
+  card.append(el("div",{class:"plabel",style:"margin-bottom:14px",text:bn}));
+  card.append(el("div",{class:"bk-sec-t",text:"备份（手机上推荐「复制」）"}));
+  card.append(el("div",{class:"bk-row"},
+    el("button",{class:"btn primary",text:"复制备份到剪贴板",onclick:copyBackup}),
+    el("button",{class:"btn",text:"导出为文件",onclick:exportData})));
+  card.append(el("div",{class:"bk-sec-t",style:"margin-top:16px",text:"恢复（会覆盖当前数据）"}));
+  const ta=el("textarea",{class:"bk-ta",placeholder:"把复制的备份内容粘到这里，再点「从这里恢复」"});
+  card.append(ta);
+  card.append(el("div",{class:"bk-row"},
+    el("button",{class:"btn",text:"从这里恢复",onclick:()=>{let obj;try{obj=JSON.parse(ta.value);}catch(e){alert("粘贴的内容不是有效备份。");return;}close();confirmRestore(obj);}}),
+    el("button",{class:"btn",text:"从文件恢复",onclick:()=>{close();document.getElementById("importFile").click();}})));
+  card.append(el("div",{class:"modal-btns",style:"margin-top:16px"},el("button",{class:"btn",text:"关闭",onclick:close})));
+  ov.append(card);ov.addEventListener("click",e=>{if(e.target===ov)close();});
+  document.addEventListener("keydown",onKey);document.body.append(ov);
+}
+
+/* ---------- edit an expense ---------- */
+function editExpense(e){
+  const ov=el("div",{class:"modal-ov"});const card=el("div",{class:"modal-card"});
+  function close(){ov.remove();document.removeEventListener("keydown",onKey);}
+  function onKey(ev){if(ev.key==="Escape")close();}
+  card.append(el("div",{class:"modal-title",text:"编辑这笔"}));
+  const amt=el("input",{type:"number",inputmode:"decimal",value:e.amount});
+  const catHost=el("div",{class:"csel-slot"});let cat=e.cat;
+  mountSelect(catHost,MCATS.map(c=>({value:c})),()=>cat,v=>{cat=v;});
+  const note=el("input",{value:e.note||"",placeholder:"备注（可留空）"});
+  const date=el("input",{type:"date",value:e.date||ymd(new Date())});
+  card.append(field("金额 ¥",amt),field("分类",catHost),field("备注",note),field("日期",date));
+  card.append(el("div",{class:"modal-btns"},
+    el("button",{class:"btn",text:"取消",onclick:close}),
+    el("button",{class:"btn primary",text:"保存",onclick:()=>{const v=parseFloat(amt.value);if(!(v>0)){amt.focus();return;}
+      e.amount=Math.round(v*100)/100;e.cat=cat;e.note=note.value.trim();e.date=date.value||e.date;
+      save();close();renderMoney();renderDashboard();toast("已保存修改");}})));
+  ov.append(card);ov.addEventListener("click",ev=>{if(ev.target===ov)close();});
+  document.addEventListener("keydown",onKey);document.body.append(ov);
+}
+function repeatLast(last){state.expenses.push({id:uid(),amount:last.amount,cat:last.cat,note:last.note||"",date:ymd(new Date())});
+  state.moneyLastCat=last.cat;mDraft.cat=last.cat;save();renderMoney();renderDashboard();toast("已记上：重复的一笔");}
+
+/* ---------- dashboard: quick-add + weekly review ---------- */
+function buildQuickAdd(){
+  const card=el("div",{class:"card glass"});card.append(el("div",{class:"eyebrow",text:"随手记 · 想到就记，不用切页"}));
+  const eamt=el("input",{type:"number",inputmode:"decimal",placeholder:"金额 ¥",class:"qa-amt"});
+  const ecatHost=el("div",{class:"csel-slot"});let qcat=state.moneyLastCat||"餐饮";
+  mountSelect(ecatHost,MCATS.map(c=>({value:c})),()=>qcat,v=>{qcat=v;});
+  function addQuickExp(){const v=parseFloat(eamt.value);if(!(v>0)){eamt.focus();return;}
+    state.expenses.push({id:uid(),amount:Math.round(v*100)/100,cat:qcat,note:"",date:ymd(new Date())});
+    state.moneyLastCat=qcat;mDraft.cat=qcat;save();eamt.value="";renderMoney();renderDashboard();toast("记上一笔 ¥"+v);}
+  eamt.addEventListener("keydown",e=>{if(e.key==="Enter")addQuickExp();});
+  card.append(el("div",{class:"qa-row"},el("span",{class:"qa-tag",style:"background:var(--money-soft);color:var(--money)",text:"记一笔"}),
+    eamt,ecatHost,el("button",{class:"btn primary",text:"记上",onclick:addQuickExp})));
+  const ttxt=el("input",{placeholder:"加个待办…",class:"grow"});
+  function addQuickTask(){const v=ttxt.value.trim();if(!v)return;
+    state.tasks.push({id:uid(),title:v,category:"生活",deadline:"",priority:"中",done:false});
+    save();ttxt.value="";renderDashboard();renderTasks();renderStatus();toast("加了一条待办");}
+  ttxt.addEventListener("keydown",e=>{if(e.key==="Enter")addQuickTask();});
+  card.append(el("div",{class:"qa-row"},el("span",{class:"qa-tag",style:"background:var(--memo-soft);color:var(--memo)",text:"加待办"}),
+    ttxt,el("button",{class:"btn",text:"添加",onclick:addQuickTask})));
+  return card;
+}
+function buildReviewCard(){
+  const card=el("div",{class:"card glass"});card.append(el("div",{class:"eyebrow",text:"本周回顾"}));
+  const tstr=ymd(new Date());
+  const hasToday=state.expenses.some(e=>e.date===tstr)||!!state.exercise.logs[tstr]||
+    state.tasks.some(t=>t.doneAt===tstr)||state.papers.some(p=>p.stages.some(s=>s.date===tstr));
+  card.append(el("div",{class:"rv-today"+(hasToday?" done":""),text:hasToday?"今天来过了，记录到位 ✓":"今天还没记录，随手记一笔就好，不急。"}));
+  const runs=runsThisWeek();
+  const tasksDone=state.tasks.filter(t=>t.done&&withinWeek(t.doneAt)).length;
+  const stagesAdv=state.papers.reduce((n,p)=>n+p.stages.filter(s=>s.done&&withinWeek(s.date)).length,0);
+  const spent=state.expenses.filter(e=>withinWeek(e.date)).reduce((s,e)=>s+e.amount,0);
+  const grid=el("div",{class:"rv-grid"});
+  [[runs,"跑步(次)","var(--exe)"],[tasksDone,"完成待办","var(--memo)"],[stagesAdv,"论文阶段","var(--paper)"],["¥"+spent.toFixed(0),"本周花销","var(--money)"]]
+    .forEach(([n,l,c])=>grid.append(el("div",{class:"rv-cell"},el("div",{class:"rv-n",style:"color:"+c,text:n}),el("div",{class:"rv-l",text:l}))));
+  card.append(grid);
+  const runsM=monthRunCount(0),runsPrev=monthRunCount(1);
+  if(runsM>runsPrev)card.append(el("div",{class:"rv-good",text:"· 本月比上月多跑了 "+(runsM-runsPrev)+" 次 🎉"}));
+  const dineM=monthCatTotal("餐饮",0),dinePrev=monthCatTotal("餐饮",1);
+  if(dinePrev>0&&dineM<dinePrev)card.append(el("div",{class:"rv-good",text:"· 餐饮比上月省了 ¥"+(dinePrev-dineM).toFixed(0)}));
+  return card;
+}
 
 /* ---------- boot ---------- */
 function renderAll(){renderStatus();renderDashboard();renderTasks();renderPapers();renderExercise();renderMoney();}
@@ -1593,9 +1802,12 @@ document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",(
   document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
   b.classList.add("active");const v=document.getElementById(b.dataset.view);
   v.classList.add("active");v.classList.remove("rise");void v.offsetWidth;v.classList.add("rise");
-  window.scrollTo({top:0,behavior:"smooth"});}));
+  window.scrollTo({top:0,behavior:"smooth"});
+  const fid={memo:"newTitle",money:"mAmt"}[b.dataset.view];
+  if(fid){const inp=document.getElementById(fid);if(inp)setTimeout(()=>inp.focus(),60);}
+}));
 document.getElementById("today").textContent=new Date().toLocaleDateString("zh-CN",{year:"numeric",month:"long",day:"numeric",weekday:"long"});
-load();bootCatchup=catchupNote();state.lastOpened=ymd(new Date());save();initCal();renderAll();
+load();bootCatchup=catchupNote();state.lastOpened=ymd(new Date());save();initCal();renderAll();initMemoControls();
 
 </script>
 <script>

@@ -1,4 +1,4 @@
-const CACHE = 'life-panel-v4-2';
+const CACHE = 'life-panel-v4-5';
 const ASSETS = [
   './',
   './index.html',
